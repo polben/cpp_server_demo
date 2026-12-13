@@ -13,6 +13,7 @@ add_executable(WebServer
     src/main.cpp
     src/main_server/src/main_server.cpp
     src/main_server/src/request_router.cpp
+    src/main_server/src/client_connection.cpp
 
     # File reader
     src/file_reader/src/file_reader.cpp
@@ -25,7 +26,6 @@ target_include_directories(WebServer PUBLIC
 
     src/file_reader/include
     src/main_server/include
-
 )
 
 

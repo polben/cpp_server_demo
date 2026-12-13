@@ -20,8 +20,7 @@ int main()
         {
             if (!ec)
             {
-                std::cout << "\nShutdown signal received!\n";
-                mainServer->stop();
+                mainServer->requestStop();
             }
         }
     );
@@ -31,14 +30,10 @@ int main()
         asioContext.run();
     });
 
-    bool result = mainServer->spin();
+    mainServer->spin();
 
     asioContext.stop();
     asioThread.join();
 
-    std::cout << (result
-        ? "Server exited cleanly\n"
-        : "Server exited with failure\n");
-
-    return result ? 0 : 1;
+    return 0;
 }
