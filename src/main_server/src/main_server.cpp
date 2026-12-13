@@ -1,7 +1,5 @@
 #include "main_server.h"
-#include "client_connection.h"
-#include "file_reader.h"
-#include "request_router.h"
+
 #include <asio/error_code.hpp>
 #include <asio/io_context.hpp>
 #include <asio/ip/address.hpp>
@@ -28,6 +26,10 @@
 #include <thread>
 #include <boost/beast.hpp>
 
+#include "client_connection.h"
+#include "request_router.h"
+
+
 
 
 MainServer::MainServer(boost::asio::io_context& ioContext, int numThreads) : ioContext(ioContext)
@@ -52,44 +54,16 @@ MainServer::MainServer(boost::asio::io_context& ioContext, int numThreads) : ioC
 
         serverInitialized = true;
         this->numThreads = numThreads;
+        this->clientProcesses = std::make_unique<std::unique_ptr<ClientProcess>[]>(maxClients);
+        this->numClientProcesses.store(0);
+
 
     } catch (std::exception& startupException) {
         std::cout << "error when binding tcp acceptor: " << startupException.what() << std::endl;
     }
 
+    return;
 };
-
-void MainServer::requestStop() {
-    std::cout << "[MainServer::requestStop] terminating server..." << std::endl;
-    serverShutdown = true;
-}
-
-/*
-void MainServer::dropClient(int clientId) {
-    std::lock_guard lock(clientMapMutex);
-
-    auto it = clientMap.find(clientId);
-
-    if (it == clientMap.end()) {
-        std::cerr << "dropping non existing client-id" << std::endl;
-        return;
-    }
-
-    try {
-
-        // Explicitly close connection
-        it->second->socket().shutdown(
-            boost::asio::ip::tcp::socket::shutdown_both
-        );
-
-        it->second->socket().close();
-    } catch(std::exception& e) {
-        std::cout << "failed to gracefully close the client stream [" << clientId << "]: " << e.what();
-    }
-
-    clientMap.erase(clientId);
-}
-*/
 
 void MainServer::spin()
 {
@@ -115,7 +89,6 @@ void MainServer::spin()
             boost::asio::ip::tcp::socket connection = tcpAcceptor->accept();
 
             {
-                std::unique_lock lock(clientVectorMutex);
 
                 auto stream = std::make_unique<beast::tcp_stream>(
                     std::move(connection)
@@ -123,9 +96,19 @@ void MainServer::spin()
 
                 std::cout << "[MainServer::spin] connecting: " << stream->socket().remote_endpoint() << std::endl;
 
-                clientProcesses.push_back(
-                    std::make_unique<ClientProcess>(std::move(stream))
-                );
+                const int index = numClientProcesses.load(std::memory_order_relaxed);
+
+                if (index >= maxClients) {
+                    std::cerr << "maximum number of clients reached" << std::endl;
+                    continue;
+                }
+
+                clientProcesses[index] =
+                    std::make_unique<ClientProcess>(std::move(stream));
+
+                // Publish the newly initialized element.
+                numClientProcesses.fetch_add(1, std::memory_order_release);
+
             }
         }
         catch (const boost::system::system_error& e)
@@ -174,13 +157,15 @@ void MainServer::handleClients() {
     while (!serverShutdown) {
         bool workPerformed = false;
 
-        for(const auto& clientProcess : clientProcesses) {
+        int numProcesses = numClientProcesses.load();
 
+        for(int i = 0; i < numProcesses; i++) {
+            clientProcesses[i]->process();
         }
 
-
         if(!workPerformed) {
-            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+            std::cout << "no client work performed, clients: " << numProcesses << std::endl;
         }
     }
 
@@ -188,58 +173,7 @@ void MainServer::handleClients() {
 
 }
 
-/*
-void MainServer::connectionThread(int clientID, std::shared_ptr<beast::tcp_stream> clientStream) {
-
-    boost::asio::ip::tcp::endpoint remoteEndpoint;
-    
-    try {
-
-        try {
-            remoteEndpoint = clientStream->socket().remote_endpoint();
-        } catch (std::exception& e) {
-            std::cerr << "failed to get remote endpoint: " << e.what() << std::endl;
-            return;
-        }
-
-        beast::flat_buffer buffer;
-        beast::http::request<beast::http::string_body> httpRequest;
-        beast::error_code streamError;
-
-        while(serverUp) {
-
-            beast::http::read(*clientStream, buffer, httpRequest, streamError);
-
-            if(streamError == boost::beast::http::error::end_of_stream){
-                std::cerr << "client forcefully closed connection: " << streamError.message() << std::endl;
-                break;
-            }
-
-            if(streamError){
-                std::cerr << "http read error: " << streamError.message() << std::endl;
-                break;
-            }
-
-            beast::http::response<beast::http::string_body> response = requestRouter->route(httpRequest);
-
-            if(!serverUp){
-                response.keep_alive(false);
-            }
-
-            beast::http::write(*clientStream, response);
-
-            if (!httpRequest.keep_alive()) {
-                break;
-            }
-        }
-
-    } catch (const std::exception& e) {
-        std::cout << "error occured in connection thread: " << e.what();
-    }
-
-    std::cout << "terminating connection: " << remoteEndpoint << std::endl;
-
-    dropClient(clientID);
+void MainServer::requestStop() {
+    std::cout << "[MainServer::requestStop] terminating server..." << std::endl;
+    serverShutdown = true;
 }
-
-*/

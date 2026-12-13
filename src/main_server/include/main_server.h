@@ -2,6 +2,7 @@
 
 #include "client_connection.h"
 #include "request_router.h"
+#include <atomic>
 #include <boost/asio/ip/tcp.hpp>
 #include <boost/beast/core/tcp_stream.hpp>
 #include <memory>
@@ -41,8 +42,12 @@ private:
 
     std::unique_ptr<RequestRouter> requestRouter;
 
-    std::vector<std::unique_ptr<ClientProcess>> clientProcesses;
-    mutable std::mutex clientVectorMutex;
+    std::unique_ptr<std::unique_ptr<ClientProcess>[]> clientProcesses;
+    mutable std::mutex clientArrayMutex;
+    std::atomic<int> numClientProcesses{0};
+    int maxClients = 1024;
+
+    //std::vector<std::unique_ptr<ClientProcess>> clientProcesses;
 
     std::thread clientHandlerThread;
 };

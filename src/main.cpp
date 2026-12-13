@@ -1,5 +1,4 @@
 #include <memory>
-#include <iostream>
 #include <csignal>
 #include <boost/asio/signal_set.hpp>
 #include <thread>

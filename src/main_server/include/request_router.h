@@ -8,6 +8,7 @@ class RequestRouter {
 public:
     RequestRouter();
 
-    beast::http::response<beast::http::string_body> route(const beast::http::request<beast::http::string_body>& request);
+    static std::optional<boost::beast::http::response<boost::beast::http::string_body>> 
+        route(const beast::http::request<beast::http::string_body>& request);
 
 };
