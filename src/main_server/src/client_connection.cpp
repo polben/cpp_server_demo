@@ -94,15 +94,15 @@ void ClientProcess::process() {
 
             boost::beast::http::request<boost::beast::http::string_body> request = parser->release();
 
-            std::cout << "incoming request:" << std::endl;
-            std::cout << "base'" <<request.base() << "'" << std::endl;
-            std::cout << "body'"<< request.body() << "'" << std::endl;
+            //std::cout << "incoming request:" << std::endl;
+            //std::cout << "base'" <<request.base() << "'" << std::endl;
+            //std::cout << "body'"<< request.body() << "'" << std::endl;
 
             if(!request.keep_alive()){
                 std::cout << "got a not-keep-alive request" << std::endl;
             }
 
-            const std::optional<boost::beast::http::response<boost::beast::http::string_body>> httpResponse = RequestRouter::route(request);
+            const std::optional<boost::beast::http::response<boost::beast::http::string_body>> httpResponse = RequestRouter::getInstance().route(request);
 
             if (httpResponse.has_value()) {
 

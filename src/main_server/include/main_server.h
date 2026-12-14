@@ -40,8 +40,6 @@ private:
     bool serverShutdown = false;
     int numThreads = 0;
 
-    std::unique_ptr<RequestRouter> requestRouter;
-
     std::unique_ptr<std::unique_ptr<ClientProcess>[]> clientProcesses;
     mutable std::mutex clientArrayMutex;
     std::atomic<int> numClientProcesses{0};

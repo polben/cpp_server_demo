@@ -27,14 +27,12 @@
 #include <boost/beast.hpp>
 
 #include "client_connection.h"
-#include "request_router.h"
 
 
 
 
 MainServer::MainServer(boost::asio::io_context& ioContext, int numThreads) : ioContext(ioContext)
 {
-    this->requestRouter = std::make_unique<RequestRouter>();
 
     serverInitialized = false;
 
@@ -164,8 +162,7 @@ void MainServer::handleClients() {
         }
 
         if(!workPerformed) {
-            std::this_thread::sleep_for(std::chrono::milliseconds(1000));
-            std::cout << "no client work performed, clients: " << numProcesses << std::endl;
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
         }
     }
 
