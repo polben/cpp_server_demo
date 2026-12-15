@@ -7,6 +7,7 @@
 #include <optional>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 namespace beast = boost::beast;
 
@@ -30,5 +31,5 @@ public:
 private:
     RequestRouter();
 
-    std::unordered_map<std::string, std::unique_ptr<HttpMapping>> urlMappings;
+    std::vector<std::unique_ptr<HttpMapping>> urlMappings;
 };

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CppServer | Learn</title>
+
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script src="/js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <a href="/index.html" class="logo">
+            <span class="logo-icon">&lt;/&gt;</span>
+            CppServer
+        </a>
+
+        <nav>
+            <a href="/index.html">Home</a>
+            <a href="/learn.html" class="active">Learn</a>
+            <a href="/about.html">About</a>
+        </nav>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            Server Online
+        </div>
+
+    </header>
+
+
+    <main class="documentation">
+
+        <div class="page-heading">
+
+            <span class="eyebrow">DOCUMENTATION</span>
+
+            <h1>Learn how it works.</h1>
+
+            <p>
+                Understanding the technologies behind a custom
+                C++ HTTP server.
+            </p>
+
+        </div>
+
+
+        <!-- Introduction -->
+        <section class="doc-section">
+
+            <h2>01. What is a web server?</h2>
+
+            <p>
+                A web server is a program that listens for incoming
+                network connections and responds to HTTP requests.
+            </p>
+
+            <p>
+                When you visit a website, your browser sends a request
+                to a server. The server processes that request and
+                returns a response containing HTML, CSS, JavaScript,
+                images or other resources.
+            </p>
+
+            <div class="info-box">
+                <strong>💡 Did you know?</strong>
+
+                <p>
+                    Your browser and your C++ server communicate
+                    using HTTP (Hypertext Transfer Protocol).
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- Request lifecycle -->
+        <section class="doc-section">
+
+            <h2>02. How does a request work?</h2>
+
+            <p>
+                Here's a simplified representation of what happens
+                when you visit this website.
+            </p>
+
+            <div class="flow-container">
+
+                <div class="flow-step">
+                    <span>01</span>
+                    <h3>Browser</h3>
+                    <p>Requests a webpage.</p>
+                </div>
+
+                <div class="flow-arrow">→</div>
+
+                <div class="flow-step">
+                    <span>02</span>
+                    <h3>HTTP Server</h3>
+                    <p>Receives the request.</p>
+                </div>
+
+                <div class="flow-arrow">→</div>
+
+                <div class="flow-step">
+                    <span>03</span>
+                    <h3>C++ Application</h3>
+                    <p>Processes the request.</p>
+                </div>
+
+                <div class="flow-arrow">→</div>
+
+                <div class="flow-step">
+                    <span>04</span>
+                    <h3>Response</h3>
+                    <p>Returns website files.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- C++ example -->
+        <section class="doc-section">
+
+            <h2>03. Understanding C++</h2>
+
+            <p>
+                C++ is a compiled programming language commonly used
+                for systems programming, networking, game engines
+                and high-performance applications.
+            </p>
+
+            <div class="code-example">
+
+                <div class="code-header">
+                    <span>hello.cpp</span>
+                    <span class="code-language">C++</span>
+                </div>
+
+                <pre><code><span class="code-purple">#include</span> <span class="code-green">&lt;iostream&gt;</span>
+
+<span class="code-purple">int</span> main() {
+
+    std::string message = <span class="code-green">"Hello World!"</span>;
+
+    std::cout &lt;&lt; message &lt;&lt; std::endl;
+
+    <span class="code-purple">return</span> <span class="code-orange">0</span>;
+}</code></pre>
+
+            </div>
+
+            <h3>What's happening here?</h3>
+
+            <ul class="explanation-list">
+                <li><code>#include &lt;iostream&gt;</code> imports input/output functionality.</li>
+                <li><code>int main()</code> defines the program entry point.</li>
+                <li><code>std::string</code> stores text.</li>
+                <li><code>std::cout</code> prints information to the terminal.</li>
+                <li><code>return 0</code> indicates successful execution.</li>
+            </ul>
+
+        </section>
+
+
+        <!-- Asio -->
+        <section class="doc-section">
+
+            <h2>04. What is Boost.Asio?</h2>
+
+            <p>
+                Boost.Asio is a C++ library designed for asynchronous
+                input/output operations.
+            </p>
+
+            <p>
+                It can handle networking, timers, sockets and other
+                I/O operations without requiring every operation
+                to block the application.
+            </p>
+
+            <div class="code-example">
+
+                <div class="code-header">
+                    <span>asio_example.cpp</span>
+                    <span class="code-language">C++</span>
+                </div>
+
+                <pre><code><span class="code-purple">#include</span> <span class="code-green">&lt;boost/asio.hpp&gt;</span>
+
+<span class="code-purple">int</span> main() {
+
+    boost::asio::io_context context;
+
+    <span class="code-comment">// Your asynchronous operations go here.</span>
+
+    context.run();
+
+    <span class="code-purple">return</span> <span class="code-orange">0</span>;
+}</code></pre>
+
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Important concept</strong>
+
+                <p>
+                    An io_context is responsible for running and
+                    managing asynchronous operations.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- Interactive demo -->
+        <section class="doc-section">
+
+            <h2>05. Interactive JavaScript experiment</h2>
+
+            <p>
+                JavaScript allows us to make webpages interactive
+                without reloading the entire page.
+            </p>
+
+            <div class="interactive-card">
+
+                <h3>Counter experiment</h3>
+
+                <p>
+                    Click the buttons and watch the counter change.
+                </p>
+
+                <div class="counter-display" id="counter">
+                    0
+                </div>
+
+                <div class="button-group">
+
+                    <button class="button button-secondary" id="decreaseButton">
+                        − Decrease
+                    </button>
+
+                    <button class="button button-primary" id="increaseButton">
+                        + Increase
+                    </button>
+
+                    <button class="button button-danger" id="resetButton">
+                        Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- More experiments -->
+        <section class="doc-section">
+
+            <h2>06. Try something else</h2>
+
+            <p>
+                Experiment with JavaScript and browser APIs.
+            </p>
+
+            <div class="interactive-card">
+
+                <h3>Message generator</h3>
+
+                <p id="messageOutput">
+                    Press the button to generate a message.
+                </p>
+
+                <button class="button button-primary" id="messageButton">
+                    Generate message
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Navigation -->
+        <div class="page-navigation">
+
+            <a href="/index.html" class="button button-secondary">
+                ← Home
+            </a>
+
+            <a href="/about.html" class="button button-primary">
+                About this project →
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+
+        <div>
+            <span class="logo-icon">&lt;/&gt;</span>
+            <span>CppServer</span>
+        </div>
+
+        <p>Learn. Experiment. Build.</p>
+
+        <span class="footer-clock" id="clock">
+            Loading clock...
+        </span>
+
+        <p class="copyright">
+            © 2026 CppServer Educational Project
+        </p>
+
+    </footer>
+
+</body>
+</html>

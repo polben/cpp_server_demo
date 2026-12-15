@@ -12,34 +12,58 @@ enum SourceReadMode{
     IGNORE_TESTS = 1,
 };
 
+struct ReversedFilePath {
+    std::string reversed;
+    std::filesystem::path original;
+};
+
+
 class FileReader
 {
+
 public:
+    // Get the singleton instance.
+    static FileReader& getInstance();
+
+    // Prevent copying and moving.
+    FileReader(const FileReader&) = delete;
+    FileReader& operator=(const FileReader&) = delete;
+
+    FileReader(FileReader&&) = delete;
+    FileReader& operator=(FileReader&&) = delete;
+
+private:
+    FileReader();
+
+public:
+    [[nodiscard]]
     static bool readTextFile(
-        const std::filesystem::path& fileName,
-        std::string& shaderOut
+        const std::string& partialPath,
+        std::string& contentOut
     );
 
-    static std::vector<SourceFile> GetSourceFiles(const std::filesystem::path& folderPath, SourceReadMode readMode = IGNORE_TESTS);
-
+    static bool pathExists(const std::string& filePath);
 
     static std::filesystem::path ProjectRootDirectory() { return getProjectRootDirectory(); }
-    static std::filesystem::path SharedMathDirectory() { return getSharedMathDirectory(); }
 private:
+    const ReversedFilePath* findFile(const std::string& partialPath) const;
+
     static bool readFile(
         const std::filesystem::path& path,
         std::string& textOut
     );
 
     static std::filesystem::path getProjectRootDirectory();
-    static std::filesystem::path getRenderShaderDirectory();
-    static std::filesystem::path getComputeShaderDirectory();
-    static std::filesystem::path getSharedMathDirectory();
     static std::filesystem::path getWebDirectory();
 
-    static std::filesystem::path getFileReaderTestDirectory();
+    static std::string reverseString(const std::string& str)
+    {
+        return std::string(str.rbegin(), str.rend());
+    }
 
 private:
     static bool shouldStoreFile(const std::filesystem::path& path, const SourceReadMode& readMode);
+    std::vector<std::filesystem::path> readableDirectories;
 
+    std::vector<ReversedFilePath> reversedFilePaths;
 };

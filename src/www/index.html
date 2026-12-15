@@ -1,18 +1,240 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>My C++ Server</title>
+    <meta name="description" content="An educational website powered by a custom C++ ASIO HTTP server.">
 
+    <title>CppServer | Home</title>
+
+    <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
+
     <script src="/js/app.js" defer></script>
 </head>
+
 <body>
 
-    <h1>Hello from C++!</h1>
-    <p>This page is being served by my ASIO server.</p>
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <a href="/index.html" class="logo">
+            <span class="logo-icon">&lt;/&gt;</span>
+            CppServer
+        </a>
+
+        <nav>
+            <a href="/index.html" class="active">Home</a>
+            <a href="/learn.html">Learn</a>
+            <a href="/about.html">About</a>
+        </nav>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            Server Online
+        </div>
+
+    </header>
+
+
+    <!-- Main content -->
+    <main>
+
+        <!-- Hero -->
+        <section class="hero">
+
+            <div class="hero-badge">
+                <span class="status-dot"></span>
+                Running on a custom C++ server
+            </div>
+
+            <h1>
+                Welcome to the
+                <span class="gradient-text">C++ Web Lab.</span>
+            </h1>
+
+            <p class="hero-description">
+                Exploring the world of web development using C++,
+                Boost.Asio, HTTP, HTML, CSS and JavaScript.
+                Built from scratch, one request at a time.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="/learn.html" class="button button-primary">
+                    Start Learning →
+                </a>
+
+                <button class="button button-secondary" id="helloButton">
+                    Say Hello
+                </button>
+
+            </div>
+
+            <div class="hero-code">
+
+                <div class="code-header">
+                    <div class="window-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <span>main.cpp</span>
+
+                    <span class="code-language">C++</span>
+                </div>
+
+                <pre><code><span class="code-purple">#include</span> <span class="code-green">&lt;iostream&gt;</span>
+
+<span class="code-purple">int</span> main() {
+
+    std::cout &lt;&lt;
+        <span class="code-green">"Hello from C++!"</span>
+        &lt;&lt; std::endl;
+
+    <span class="code-purple">return</span> <span class="code-orange">0</span>;
+}</code></pre>
+
+            </div>
+
+        </section>
+
+
+        <!-- Features -->
+        <section class="content-section">
+
+            <div class="section-heading">
+                <span class="eyebrow">THE TECHNOLOGY</span>
+                <h2>What's powering this website?</h2>
+
+                <p>
+                    A combination of technologies working together
+                    to deliver a complete web experience.
+                </p>
+            </div>
+
+
+            <div class="card-grid">
+
+                <article class="feature-card">
+
+                    <div class="card-icon green">C++</div>
+
+                    <h3>C++ Backend</h3>
+
+                    <p>
+                        A native C++ application handles incoming
+                        HTTP connections and serves website files.
+                    </p>
+
+                    <span class="card-tag">Backend</span>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <div class="card-icon blue">⚡</div>
+
+                    <h3>Boost.Asio</h3>
+
+                    <p>
+                        Asynchronous networking provides the foundation
+                        for handling client connections efficiently.
+                    </p>
+
+                    <span class="card-tag">Networking</span>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <div class="card-icon orange">HTML</div>
+
+                    <h3>Frontend</h3>
+
+                    <p>
+                        HTML, CSS and JavaScript create the interface
+                        you're currently interacting with.
+                    </p>
+
+                    <span class="card-tag">Frontend</span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats-section">
+
+            <div class="stat">
+                <h2>3</h2>
+                <p>Website Pages</p>
+            </div>
+
+            <div class="stat">
+                <h2>0</h2>
+                <p>External Dependencies</p>
+            </div>
+
+            <div class="stat">
+                <h2>100%</h2>
+                <p>Custom Frontend</p>
+            </div>
+
+            <div class="stat">
+                <h2>C++</h2>
+                <p>Server Language</p>
+            </div>
+
+        </section>
+
+
+        <!-- Call to action -->
+        <section class="cta-section">
+
+            <h2>Ready to explore?</h2>
+
+            <p>
+                Learn how the different parts of this website
+                work together.
+            </p>
+
+            <a href="/learn.html" class="button button-primary">
+                Explore the documentation →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div>
+            <span class="logo-icon">&lt;/&gt;</span>
+            <span>CppServer</span>
+        </div>
+
+        <p>Built with C++, Boost.Asio and curiosity.</p>
+
+        <span class="footer-clock" id="clock">
+            Loading clock...
+        </span>
+
+        <p class="copyright">
+            © 2026 CppServer Educational Project
+        </p>
+
+    </footer>
 
 </body>
 </html>

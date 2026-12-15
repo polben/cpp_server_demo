@@ -1,52 +1,55 @@
 #include "file_reader.h"
 
+#include <algorithm>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <sstream>
-#include <array>
-#include "source_file.h"
 
 
 #ifndef PROJECT_ROOT_DIR
 #error "PROJECT_ROOT_DIR is not defined. Add it with target_compile_definitions in CMake."
 #endif
 
+FileReader::FileReader() {
+    readableDirectories.push_back(getWebDirectory());
+
+    for (const auto& dir : readableDirectories) {
+        for (const auto& entry :
+             std::filesystem::recursive_directory_iterator(dir))
+        {
+            if (!entry.is_regular_file()) {
+                continue;
+            }
+
+            std::string filePath = entry.path().generic_string();
+
+            reversedFilePaths.push_back({
+                reverseString(filePath),
+                entry.path()
+            });
+        }
+    }
+
+    std::sort(
+        reversedFilePaths.begin(),
+        reversedFilePaths.end(),
+        [](const ReversedFilePath& a, const ReversedFilePath& b) {
+            return a.reversed < b.reversed;
+        }
+    );
+
+
+}
+
+FileReader& FileReader::getInstance() {
+    static FileReader instance;
+    return instance;
+}
+
 std::filesystem::path FileReader::getProjectRootDirectory()
 {
     return std::filesystem::path(PROJECT_ROOT_DIR);
-}
-
-std::filesystem::path FileReader::getRenderShaderDirectory()
-{
-    return getProjectRootDirectory()
-        / "src"
-        / "render_backend"
-        / "shaders";
-}
-
-std::filesystem::path FileReader::getComputeShaderDirectory()
-{
-    return getProjectRootDirectory()
-        / "src"
-        / "compute_backend"
-        / "shaders";
-}
-
-std::filesystem::path FileReader::getSharedMathDirectory()
-{
-    return getProjectRootDirectory()
-        / "src"
-        / "compute_backend"
-        / "shared_math";
-}
-
-std::filesystem::path FileReader::getFileReaderTestDirectory()
-{
-    return getProjectRootDirectory()
-        / "src"
-        / "file_reader"
-        / "test";
 }
 
 std::filesystem::path FileReader::getWebDirectory()
@@ -54,47 +57,50 @@ std::filesystem::path FileReader::getWebDirectory()
     return getProjectRootDirectory() / "src" / "www";
 }
 
+const ReversedFilePath* FileReader::findFile(
+    const std::string& partialPath
+) const
+{
+    std::string reversedQuery = reverseString(partialPath);
+
+    auto it = std::lower_bound(
+        reversedFilePaths.begin(),
+        reversedFilePaths.end(),
+        reversedQuery,
+        [](const ReversedFilePath& file, const std::string& query) {
+            return file.reversed < query;
+        }
+    );
+
+    if (it != reversedFilePaths.end() &&
+        it->reversed.compare(0, reversedQuery.size(), reversedQuery) == 0)
+    {
+        return &(*it);
+    }
+
+    return nullptr;
+}
+
+
+bool FileReader::pathExists(const std::string& partialPath) {
+    return getInstance().findFile(partialPath) != nullptr;
+}
+
+
 
 bool FileReader::readTextFile(
-    const std::filesystem::path& fileName,
-    std::string& shaderOut)
+    const std::string& partialPath,
+    std::string& contentOut
+)
 {
-    // First, try the path exactly as provided.
-    if (std::filesystem::is_regular_file(fileName))
-    {
-        return readFile(fileName, shaderOut);
+    const auto* file = getInstance().findFile(partialPath);
+
+    if (!file) {
+        std::cerr << "File not found: " << partialPath << '\n';
+        return false;
     }
 
-    
-    const std::array<std::filesystem::path, 5> shaderDirectories =
-    {
-        getWebDirectory(),
-        getRenderShaderDirectory(),
-        getComputeShaderDirectory(),
-        getSharedMathDirectory(),
-        getFileReaderTestDirectory(),
-    };
-
-    for (const auto& dir : shaderDirectories)
-    {
-        if (!std::filesystem::exists(dir))
-            continue;
-
-        for (const auto& entry :
-             std::filesystem::recursive_directory_iterator(dir))
-        {
-            if (!entry.is_regular_file())
-                continue;
-
-            if (entry.path().filename() == fileName.filename())
-            {
-                return readFile(entry.path(), shaderOut);
-            }
-        }
-    }
-
-    std::cerr << "File not found: " << fileName << '\n';
-    return false;
+    return readFile(file->original, contentOut);
 }
 
 
@@ -123,39 +129,3 @@ bool FileReader::readFile(
     return true;
 }
 
-std::vector<SourceFile> FileReader::GetSourceFiles(const std::filesystem::path& folderPath, SourceReadMode readMode){
-    std::vector<SourceFile> sources;
-
-    for (const auto& entry : std::filesystem::recursive_directory_iterator(folderPath))
-    {
-        if (!entry.is_regular_file()){
-            continue;
-        }
-
-        if(!shouldStoreFile(entry.path(), readMode)){
-            continue;
-        }
-
-        sources.push_back(SourceFile(entry.path()));
-    }
-
-    return sources;
-}
-
-bool FileReader::shouldStoreFile(const std::filesystem::path& path, const SourceReadMode& readMode){
-
-    switch (readMode) {
-        case SourceReadMode::IGNORE_TESTS:
-            if(path.string().find("test") != std::string::npos){
-                return false;
-            }
-            break;
-        case SourceReadMode::ALL:
-            return true;
-        default:
-            return true;
-    }
-
-
-    return true;
-}

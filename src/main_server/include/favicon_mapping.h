@@ -13,13 +13,36 @@ class FaviconMapping : public HttpMapping {
 public:
     FaviconMapping() : HttpMapping() {}
 
-    bool match(std::string requestUrl) override {
-        return requestUrl == "/favicon.ico";
+    bool match(const beast::http::request<beast::http::string_body>& request) override {
+        // Only handle GET requests.
+        if (request.method() != beast::http::verb::get) {
+            return false;
+        }
+
+        const std::string target(request.target());
+
+        // Only accept origin-form request targets.
+        if (target.empty() || target[0] != '/') {
+            return false;
+        }
+
+        // Reject malformed URL targets.
+        if (target.find('#') != std::string::npos) {
+            return false;
+        }
+
+        // Strip query parameters.
+        const std::string path = target.substr(0, target.find('?'));
+
+        if (target == "/favicon.ico") {
+            return true;
+        } else {
+            return false;
+        }
     }
 
-    beast::http::response<beast::http::string_body> respond(
-        const beast::http::request<beast::http::string_body>& request
-    ) override {
+    beast::http::response<beast::http::string_body> 
+        respond(const beast::http::request<beast::http::string_body>& request) override {
 
         beast::http::response<beast::http::string_body> response{
             beast::http::status::ok,

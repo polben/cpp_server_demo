@@ -1,18 +1,11 @@
 #include "request_router.h"
-#include "favico_mapping.h"
-#include "test_mapping.h"
-#include "text_mapping.h"
+#include "favicon_mapping.h"
+#include "browser_mapping.h"
 #include <iostream>
 
 RequestRouter::RequestRouter() {
-    urlMappings.emplace("/", std::make_unique<TextMapping>(
-        "/", "index.html", "text/html"));
-    urlMappings.emplace("/css/style.css", std::make_unique<TextMapping>(
-        "/css/style.css", "style.css", "text/css"));
-    urlMappings.emplace("/js/app.js", std::make_unique<TextMapping>(
-        "/js/app.js", "app.js", "text/js"));
-    urlMappings.emplace("/api/health", std::make_unique<TestMapping>("/api/health"));
-    urlMappings.emplace("/favicon.ico", std::make_unique<FaviconMapping>());
+    urlMappings.push_back(std::make_unique<TextMapping>());
+    urlMappings.push_back(std::make_unique<FaviconMapping>());
 }
 
 RequestRouter& RequestRouter::getInstance() {
@@ -28,9 +21,9 @@ RequestRouter::route(
 
     std::string requestUrl(request.target());
 
-    for (const auto& [mapping, mapper] : urlMappings) {
-        if (mapper->match(requestUrl)) {
-            return mapper->respond(request);
+    for (const auto& mapping : urlMappings) {
+        if (mapping->match(request)) {
+            return mapping->respond(request);
         }
     }
 

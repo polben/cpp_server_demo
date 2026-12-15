@@ -18,7 +18,6 @@ add_executable(WebServer
 
     # File reader
     src/file_reader/src/file_reader.cpp
-    src/file_reader/src/source_file.cpp
 )
 
 

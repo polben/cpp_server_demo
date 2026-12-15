@@ -12,8 +12,9 @@ public:
     virtual ~HttpMapping() = default;
 
 
-    virtual bool match(std::string requestUrl) = 0;
-    virtual beast::http::response<beast::http::string_body> respond(const beast::http::request<beast::http::string_body>& request) = 0;
+    virtual bool match(const beast::http::request<beast::http::string_body>& request) = 0;
+    virtual beast::http::response<beast::http::string_body> 
+        respond(const beast::http::request<beast::http::string_body>& request) = 0;
     
 
 };

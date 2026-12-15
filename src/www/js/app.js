@@ -1,51 +1,172 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-console.log("App.js successfully loaded!");
+    console.log("CppServer frontend successfully loaded!");
 
-// Display a welcome message.
-const heading = document.querySelector("h1");
+    // =====================================
+    // LIVE CLOCK
+    // =====================================
 
-if (heading) {
-    heading.addEventListener("click", () => {
-        alert("Hello from JavaScript!");
-    });
+    const clock = document.querySelectorAll("#clock");
 
-    heading.style.cursor = "pointer";
-    heading.title = "Click me!";
-}
+    function updateClock() {
 
-// Add a live clock.
-const clock = document.createElement("p");
-clock.id = "clock";
+        const currentTime = new Date();
 
-document.body.appendChild(clock);
+        const formattedTime = currentTime.toLocaleTimeString();
 
-function updateClock() {
-    clock.textContent = `Server page loaded at: ${new Date().toLocaleTimeString()}`;
-}
+        clock.forEach(element => {
+            element.textContent = `Local time: ${formattedTime}`;
+        });
 
-updateClock();
-setInterval(updateClock, 1000);
+    }
 
-// Test communication with the C++ server.
-async function testServer() {
-    try {
-        const response = await fetch("/api/health");
+    updateClock();
 
-        if (!response.ok) {
-            throw new Error(`HTTP error: ${response.status}`);
+    setInterval(updateClock, 1000);
+
+
+    // =====================================
+    // WELCOME BUTTON
+    // =====================================
+
+    const helloButton = document.querySelector("#helloButton");
+
+    if (helloButton) {
+
+        helloButton.addEventListener("click", () => {
+
+            alert("Hello from your C++ powered website!");
+
+            console.log("Welcome button clicked!");
+
+        });
+
+    }
+
+
+    // =====================================
+    // INTERACTIVE COUNTER
+    // =====================================
+
+    const counterDisplay = document.querySelector("#counter");
+
+    const increaseButton = document.querySelector("#increaseButton");
+
+    const decreaseButton = document.querySelector("#decreaseButton");
+
+    const resetButton = document.querySelector("#resetButton");
+
+
+    if (
+        counterDisplay &&
+        increaseButton &&
+        decreaseButton &&
+        resetButton
+    ) {
+
+        let counter = 0;
+
+        function updateCounter() {
+
+            counterDisplay.textContent = counter;
+
         }
 
-        const data = await response.text();
+        increaseButton.addEventListener("click", () => {
 
-        console.log("Server response:", data);
+            counter++;
 
-    } catch (error) {
-        console.log("API endpoint not available yet:", error.message);
+            updateCounter();
+
+        });
+
+
+        decreaseButton.addEventListener("click", () => {
+
+            counter--;
+
+            updateCounter();
+
+        });
+
+
+        resetButton.addEventListener("click", () => {
+
+            counter = 0;
+
+            updateCounter();
+
+        });
+
     }
-}
 
-testServer();
 
+    // =====================================
+    // RANDOM MESSAGE GENERATOR
+    // =====================================
+
+    const messageButton = document.querySelector("#messageButton");
+
+    const messageOutput = document.querySelector("#messageOutput");
+
+
+    if (messageButton && messageOutput) {
+
+        const messages = [
+
+            "C++ is incredibly powerful!",
+
+            "Every expert was once a beginner.",
+
+            "Your server is serving this page right now!",
+
+            "Boost.Asio makes asynchronous networking possible.",
+
+            "Keep experimenting and learning!",
+
+            "Behind every website is a lot of interesting code.",
+
+            "You just made a button work with JavaScript!"
+
+        ];
+
+
+        messageButton.addEventListener("click", () => {
+
+            const randomIndex = Math.floor(
+                Math.random() * messages.length
+            );
+
+            messageOutput.textContent = messages[randomIndex];
+
+        });
+
+    }
+
+
+    // =====================================
+    // NAVIGATION DEBUGGING
+    // =====================================
+
+    const navigationLinks = document.querySelectorAll(".navbar nav a");
+
+    navigationLinks.forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            console.log(`Navigating to: ${link.getAttribute("href")}`);
+
+        });
+
+    });
+
+
+    // =====================================
+    // PAGE INFORMATION
+    // =====================================
+
+    console.log("Current page:", window.location.pathname);
+
+    console.log("JavaScript initialization complete!");
 
 });
