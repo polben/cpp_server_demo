@@ -88,7 +88,7 @@ public:
 
         const auto& it = loadedResources.find(webTarget);
 
-        if (it == loadedResources.end()) {
+        if (it == loadedResources.end() || true /*always read never buffer*/) {
             std::string textResource;
 
             if (!FileReader::readTextFile(webTarget, textResource)) {

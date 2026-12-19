@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
-import { Camera } from './camera.js';
-import { MouseInput } from './mouse_input.js';
+import { Camera } from './rendering/camera.js';
+import { MouseInput } from './input/input_handler.js';
 
 // Get canvas
 const canvas = document.getElementById("myCanvas");
