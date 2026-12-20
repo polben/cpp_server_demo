@@ -1,3 +1,1 @@
-# webrtc_renderer
-
-c++ and webrtc
+Barebones c++ HTTP server demo
