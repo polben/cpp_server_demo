@@ -6,4 +6,4 @@
 *.so
 .cache
 node_modules/
-js/compiled/
+**/js/compiled/
