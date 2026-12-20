@@ -64,3 +64,4 @@ export class CanvasEditor {
         }
     }
 }
+//# sourceMappingURL=canvas_editor.js.map

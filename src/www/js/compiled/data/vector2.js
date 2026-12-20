@@ -6,3 +6,4 @@ export class vector2 {
         this.y = y;
     }
 }
+//# sourceMappingURL=vector2.js.map

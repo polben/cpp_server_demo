@@ -1,0 +1,17 @@
+{
+    "name": "web-renderer",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "build": "tsc",
+        "watch": "tsc --watch",
+        "clean": "rm -rf js/compiled"
+    },
+    "dependencies": {
+        "three": "0.187.0"
+    },
+    "devDependencies": {
+        "@types/three": "^0.187.0",
+        "typescript": "5.9.3"
+    }
+}

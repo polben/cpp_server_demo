@@ -7,26 +7,18 @@
         "strict": true,
         "skipLibCheck": true,
 
-        "allowJs": true,
-        "checkJs": false,
-
         "rootDir": "ts",
         "outDir": "js/compiled",
 
-        "noEmitOnError": true
+        "noEmitOnError": true,
+        "sourceMap": true
     },
 
     "include": [
         "ts/**/*.ts"
+    ],
+
+    "exclude": [
+        "node_modules"
     ]
 }
-
-/*
-Setting	Purpose
-strict	Enables strict TypeScript checking
-allowJs	Allows TypeScript to work with your existing JS modules
-moduleResolution	Resolves ES module imports
-rootDir	Your source code directory
-outDir	Where compiled JavaScript goes
-noEmitOnError	Prevents compilation if errors exist
-*/

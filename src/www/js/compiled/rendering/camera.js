@@ -33,3 +33,4 @@ export class Camera {
         this.focus();
     }
 }
+//# sourceMappingURL=camera.js.map
