@@ -86,3 +86,8 @@ body {
     height: 100%;
 
 }
+
+/* give the canvas a visible outline when its focused*/
+#myCanvas:focus {
+    outline: 2px solid cyan;
+}

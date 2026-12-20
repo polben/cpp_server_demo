@@ -1,0 +1,32 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+
+        "strict": true,
+        "skipLibCheck": true,
+
+        "allowJs": true,
+        "checkJs": false,
+
+        "rootDir": "ts",
+        "outDir": "js/compiled",
+
+        "noEmitOnError": true
+    },
+
+    "include": [
+        "ts/**/*.ts"
+    ]
+}
+
+/*
+Setting	Purpose
+strict	Enables strict TypeScript checking
+allowJs	Allows TypeScript to work with your existing JS modules
+moduleResolution	Resolves ES module imports
+rootDir	Your source code directory
+outDir	Where compiled JavaScript goes
+noEmitOnError	Prevents compilation if errors exist
+*/

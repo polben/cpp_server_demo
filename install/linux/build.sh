@@ -6,5 +6,7 @@ PROJECT_ROOT="$(cd -- "${SCRIPT_DIR}/../.." && pwd)"
 
 cd "$PROJECT_ROOT"
 
+"${SCRIPT_DIR}/build_www.sh"
+
 cmake -S . -B build
 cmake --build build
